@@ -1,0 +1,100 @@
+/* ============================================================================
+   FoodMap — src/app/globals.css  (Tailwind v4)
+   Design tokens đồng bộ từ Design Kit v0.1 (foodmap/design-system).
+   Kit gốc viết theo tailwind.config.js (v3) — đây là bản chuyển sang @theme (v4).
+   ============================================================================ */
+@import "tailwindcss";
+
+@theme {
+  /* Font: biến --font-be-vietnam do next/font tạo ra trong layout.tsx (xem cuối file) */
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+
+  /* ---- Brand · Cam ớt ---- */
+  --color-brand-50:  #FFEFE7;  /* nền badge, chip nhẹ, highlight */
+  --color-brand-500: #FF5A1F;  /* pin mặc định, FAB, icon nhấn — chữ trắng CHỈ khi to/đậm (≈3.1:1) */
+  --color-brand-600: #E04A12;  /* nút CTA có chữ, trạng thái active/hover */
+  --color-brand-700: #B93C0E;  /* chữ cam trên nền sáng (link, giá) — đủ tương phản AA */
+
+  /* ---- Secondary · Xanh rau má ---- */
+  --color-leaf-50:  #E6F4EE;
+  --color-leaf-600: #0E8A5F;   /* "Đang mở cửa", accent phụ, thành công */
+
+  /* ---- Nền & chữ (trung tính ấm) ---- */
+  --color-cream:   #FAF7F2;    /* nền app */
+  --color-surface: #FFFFFF;    /* card, sheet, search pill */
+  --color-line:    #EAE3D9;    /* viền, divider */
+  --color-ink-900: #1F1B16;    /* chữ chính */
+  --color-ink-500: #756C60;    /* chữ phụ, meta */
+  --color-ink-300: #A39B8F;    /* placeholder */
+
+  /* ---- Semantic ---- */
+  --color-up:      #16A34A;    /* upvote — xanh chỉ dùng cho vote & trạng thái mở cửa */
+  --color-down:    #E11D48;    /* downvote — đỏ hồng LẠNH, cố ý tránh lẫn cam brand */
+  --color-warning: #F59E0B;
+  --color-closed:  #9C948A;    /* quán đã đóng / bị gắn cờ chờ xác nhận */
+
+  /* ---- Shape ---- */
+  --radius-chip:  12px;        /* chip, input */
+  --radius-card:  16px;        /* card */
+  --radius-sheet: 24px;        /* bottom sheet (góc trên) */
+
+  /* ---- Shadow ấm (nâu, không dùng đen thuần) ---- */
+  --shadow-card: 0 4px 16px rgb(93 50 26 / 0.14);
+  --shadow-fab:  0 6px 20px rgb(224 74 18 / 0.35);
+}
+
+/* ---- Base ---- */
+body {
+  background: var(--color-cream);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus ring chuẩn accessibility (điều hướng bàn phím) */
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+/* Mapbox: đồng bộ popup với design system (giữ nguyên attribution — điều khoản Mapbox) */
+.mapboxgl-popup-content {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-sans);
+}
+
+/* ============================================================================
+   layout.tsx đi kèm (Next 16):
+
+   import { Be_Vietnam_Pro } from 'next/font/google';
+
+   const beVietnam = Be_Vietnam_Pro({
+     subsets: ['vietnamese', 'latin'],   // subset vietnamese = dấu hiển thị chuẩn
+     weight: ['400', '500', '600', '700', '800'],
+     variable: '--font-be-vietnam',
+     display: 'swap',
+   });
+
+   export default function RootLayout({ children }) {
+     return (
+       <html lang="vi" className={beVietnam.variable}>
+         <body>{children}</body>
+       </html>
+     );
+   }
+
+   Cách dùng token trong JSX (Tailwind v4 tự sinh utility từ @theme):
+     bg-brand-600  text-brand-700  bg-brand-50
+     bg-cream  bg-surface  border-line
+     text-ink-900  text-ink-500  placeholder:text-ink-300
+     text-up  text-down  bg-leaf-50 text-leaf-600
+     rounded-chip  rounded-card  rounded-t-sheet
+     shadow-card  shadow-fab
+
+   QUY TẮC CONTRAST (từ review kit):
+   - Chữ trắng cỡ nhỏ → chỉ đặt trên brand-600/700 (KHÔNG đặt trên brand-500).
+   - brand-500 dành cho icon, pin, fill lớn, chữ trắng ≥18px bold.
+   - Chữ cam trên nền sáng → luôn dùng brand-700.
+   - warning/vàng không bao giờ làm chữ nhỏ trên nền trắng.
+   ============================================================================ */

@@ -1,0 +1,22 @@
+name: foodmap_mobile
+description: FoodMap — bản đồ ẩm thực cộng đồng (Phase 4, dùng chung Go API)
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Map thuần Dart + tile OSM miễn phí — không cần native config, hợp MVP.
+  # Khi cần style Mapbox đồng bộ với web → đổi sang mapbox_maps_flutter (R2).
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+  http: ^1.2.2
+  # Lưu token demo — production đổi sang flutter_secure_storage
+  shared_preferences: ^2.3.2
+  geolocator: ^13.0.1
+
+flutter:
+  uses-material-design: true

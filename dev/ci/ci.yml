@@ -1,0 +1,133 @@
+# ============================================================================
+# FoodMap CI — chạy tự động mỗi lần push/PR lên GitHub.
+# Giá trị lớn nhất: GitHub Actions có mạng + toolchain đầy đủ, nên nó
+# COMPILE toàn bộ Go/Next và chạy migrations trên PostGIS THẬT — đúng phần
+# không kiểm chứng được trong môi trường dev bị chặn mạng.
+# Push code lên là biết ngay chỗ nào gãy, không cần đợi chạy tay.
+# ============================================================================
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # --------------------------------------------------------------------------
+  # 1) Migrations 001→004 trên PostGIS + pgvector THẬT
+  #    (bao gồm phần geometry/GIST/HNSW chưa từng chạy được ở local Claude)
+  # --------------------------------------------------------------------------
+  database:
+    name: DB · migrations trên PostGIS thật
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgis/postgis:16-3.5
+        env:
+          POSTGRES_USER: foodmap
+          POSTGRES_PASSWORD: foodmap_dev
+          POSTGRES_DB: foodmap
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U foodmap -d foodmap"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      PGPASSWORD: foodmap_dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cài pgvector vào service container
+        run: |
+          docker exec ${{ job.services.db.id }} bash -c \
+            "apt-get update -qq && apt-get install -y -qq postgresql-16-pgvector"
+
+      - name: Chạy migrations 001 → 004
+        run: |
+          for f in db/init/001_init_schema.sql db/init/002_dev_seed.sql \
+                   db/init/003_design_alignment.sql db/init/004_rag.sql; do
+            echo "== $f =="
+            psql -h localhost -U foodmap -d foodmap -v ON_ERROR_STOP=1 -f "$f"
+          done
+
+      - name: Smoke query KHÔNG GIAN (phần chưa test được ở local)
+        run: |
+          # Bán kính 2km quanh Bến Thành phải ra 6 quán (quán Thủ Đức bị loại)
+          n=$(psql -h localhost -U foodmap -d foodmap -tA -c "
+            SELECT count(*) FROM restaurants
+            WHERE ST_DWithin(location::geography,
+                  ST_SetSRID(ST_MakePoint(106.6980, 10.7721), 4326)::geography, 2000);")
+          echo "Quán trong 2km: $n (kỳ vọng 6)"
+          test "$n" = "6"
+
+          # Index geography phải được planner dùng
+          psql -h localhost -U foodmap -d foodmap -c "
+            SET enable_seqscan = off;
+            EXPLAIN (COSTS OFF)
+            SELECT id FROM restaurants
+            WHERE ST_DWithin(location::geography,
+                  ST_SetSRID(ST_MakePoint(106.6980, 10.7721), 4326)::geography, 2000);" \
+            | grep -i "idx_restaurants_location_geog_gist"
+
+          # 004 phải tạo được cột embedding + index HNSW (pgvector thật)
+          psql -h localhost -U foodmap -d foodmap -tA -c "
+            SELECT count(*) FROM information_schema.columns
+            WHERE table_name='restaurants' AND column_name='embedding';" | grep -x 1
+
+  # --------------------------------------------------------------------------
+  # 2) Backend Go: tidy + vet + build (compile toàn bộ)
+  # --------------------------------------------------------------------------
+  backend:
+    name: Backend · go vet + build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache-dependency-path: backend/go.sum
+      - run: go mod tidy
+      - run: go vet ./...
+      - run: go build ./...
+      - run: go test ./...   # unit test logic thuần (đã pass trong sandbox 26/7)
+
+  # --------------------------------------------------------------------------
+  # 3) Web Next.js: install + build production (typecheck TS toàn bộ)
+  # --------------------------------------------------------------------------
+  web:
+    name: Web · next build (typecheck)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npm run build
+        env:
+          # Build không cần token thật — runtime mới cần
+          NEXT_PUBLIC_MAPBOX_TOKEN: pk.ci-placeholder
+
+  # --------------------------------------------------------------------------
+  # 4) Mobile Flutter: analyze (mobile/ chỉ có lib+pubspec nên cho phép fail
+  #    mềm tới khi ghép vào flutter create — xem mobile/README.md)
+  # --------------------------------------------------------------------------
+  mobile:
+    name: Mobile · flutter analyze (soft)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos

@@ -1,0 +1,55 @@
+﻿============================================================
+ FOODMAP — BAT DAU O DAY / BẮT ĐẦU Ở ĐÂY (1 cú double-click)
+============================================================
+
+1. Mở Docker Desktop, đợi biểu tượng cá voi báo "running".
+2. Vào thư mục:   dev\
+3. Double-click:  chay.bat
+   -> Lần đầu build mất 5-10 phút (tải image + npm install + go build)
+   -> chay.bat tự gọi chay.ps1: kiểm tra Docker + cổng, chạy nền, đợi API
+      sống rồi TỰ MỞ TRÌNH DUYỆT. (Muốn chạy tay: chuột phải chay.ps1 ->
+      Run with PowerShell. Double-click thẳng file .ps1 KHÔNG chạy được —
+      Windows mở nó bằng Notepad, nên mới cần chay.bat.)
+4. Kiểm tra:
+   -> http://localhost:3000             (web FoodMap)
+   -> http://localhost:8080/healthz     (API — thấy {"status":"ok"} là sống)
+
+Tắt: đóng cửa sổ đen rồi double-click dev\dung.bat
+(dữ liệu DB vẫn giữ nguyên cho lần chạy sau)
+
+------------------------------------------------------------
+ BẢN ĐỒ: KHÔNG CẦN TOKEN, KHÔNG CẦN ĐĂNG KÝ
+------------------------------------------------------------
+Dự án dùng MapLibre GL JS (mã nguồn mở BSD-3) + tile OpenFreeMap
+-> mở lên là có bản đồ đường phố thật ngay, không hoá đơn, không API key.
+
+Muốn đổi sang Mapbox (đẹp hơn, free 50k lượt/tháng, cần token):
+sửa đúng 1 dòng cuối file  dev\web\src\lib\mapgl.ts  thành
+    export * from './mapgl.mapbox';
+rồi điền NEXT_PUBLIC_MAPBOX_TOKEN vào .env cạnh docker-compose.yml.
+Lý do chọn & các bẫy khi đổi: dev\docs\07-adr-map-provider.md
+
+------------------------------------------------------------
+ GẶP LỖI?
+------------------------------------------------------------
+- Copy NGUYÊN KHỐI chữ đỏ trong cửa sổ đen, dán vào chat cho Claude sửa.
+- Lỗi hay gặp nhất: Docker Desktop chưa mở -> mở lên rồi chạy lại chay.bat.
+- Cổng 3000 / 8080 / 5432 đang bị app khác chiếm -> tắt app đó trước
+  (chay.ps1 sẽ cảnh báo trước nếu thấy cổng bận).
+
+------------------------------------------------------------
+ MẸO: ĐỂ CLAUDE TỰ KIỂM TRA GIÚP QUA CHROME CỦA BẠN
+------------------------------------------------------------
+Cài extension Claude cho Chrome:  https://claude.ai/chrome
+-> Sau khi bạn chạy chay.bat, Claude tự mở localhost:3000, tự đọc lỗi
+   console, tự bấm thử vote / tìm kiếm và báo kết quả — bạn không cần
+   copy dán gì nữa.
+
+------------------------------------------------------------
+ SAU KHI CHẠY OK (làm dần, không gấp)
+------------------------------------------------------------
+- Nghiệm thu tự động:  powershell -File dev\scripts\smoke-test.ps1
+- Đẩy code lên GitHub: chuyển dev\ci\ci.yml -> dev\.github\workflows\ci.yml
+  rồi push — CI tự compile Go + Next + chạy migrations trên PostGIS thật.
+- Deploy demo miễn phí: xem dev\docs\05-deploy.md
+- Viết CV / chuẩn bị phỏng vấn: xem dev\docs\06-portfolio.md

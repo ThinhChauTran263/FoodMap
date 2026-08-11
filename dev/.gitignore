@@ -1,0 +1,21 @@
+# Bí mật — không bao giờ commit
+.env
+.env.local
+.env*.local
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+
+# Go
+backend/foodmap-api
+backend/*.exe
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

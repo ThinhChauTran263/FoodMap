@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block" rel="stylesheet">
+<style>
+body{margin:0;background:#EFEAE2;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1F1B16;-webkit-font-smoothing:antialiased}
+a{color:#E04A12;text-decoration:none}a:hover{color:#B93C0E;text-decoration:underline}
+</style>
+</helmet>
+<div style="padding:44px 48px 80px;display:flex;flex-direction:column;gap:16px;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1F1B16">
+  <div style="display:flex;align-items:center;gap:12px"><a href="../../FoodMap%20Design%20Kit.dc.html" style="font-size:12px;font-weight:700;color:#E04A12;text-decoration:none">← FoodMap Design Kit (toàn bộ)</a><span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#A39B8F">foodmap / admin</span></div>
+  <div style="font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;letter-spacing:.12em;color:#756C60">09 · ADMIN — CHI TIẾT &amp; CHỈNH SỬA QUÁN</div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="width:1280px;height:840px;border-radius:18px;overflow:hidden;border:1px solid rgba(31,27,22,.15);box-shadow:0 8px 30px rgba(31,27,22,.12);display:flex;background:#F4F1EB">
+      <!-- sidebar -->
+      <div style="width:216px;background:#1F1B16;color:#fff;display:flex;flex-direction:column;padding:18px 12px;gap:4px;flex:none">
+        <div style="display:flex;align-items:center;gap:10px;padding:0 8px;margin-bottom:16px"><div style="width:30px;height:30px;border-radius:9px 9px 9px 2px;background:#FF5A1F;display:flex;align-items:center;justify-content:center"><div style="width:8px;height:8px;border-radius:50%;background:#fff"></div></div><div><div style="font-size:13.5px;font-weight:800">FoodMap</div><div style="font-size:9.5px;color:#A39B8F;letter-spacing:.08em;font-weight:700">ADMIN</div></div></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:10px;color:#B8B0A4;font-size:12.5px;font-weight:600"><span style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1;color:#857C6F;font-variation-settings:'FILL' 1">dashboard</span>Tổng quan</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:10px;background:rgba(255,90,31,.18);color:#FF8A5C;font-size:12.5px;font-weight:700"><span style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1;color:#FF8A5C;font-variation-settings:'FILL' 1">storefront</span>Quán ăn</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 10px;border-radius:10px;color:#B8B0A4;font-size:12.5px;font-weight:600"><span style="display:flex;align-items:center;gap:10px"><span style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1;color:#857C6F;font-variation-settings:'FILL' 1">gavel</span>Kiểm duyệt</span><span style="background:#E11D48;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:2px 7px">17</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:10px;color:#B8B0A4;font-size:12.5px;font-weight:600"><span style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1;color:#857C6F;font-variation-settings:'FILL' 1">group</span>Người dùng</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:10px;color:#B8B0A4;font-size:12.5px;font-weight:600"><span style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1;color:#857C6F;font-variation-settings:'FILL' 1">thumbs_up_down</span>Vote &amp; tin cậy</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:10px;color:#B8B0A4;font-size:12.5px;font-weight:600"><span style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1;color:#857C6F;font-variation-settings:'FILL' 1">smart_toy</span>AI Assistant</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:10px;color:#B8B0A4;font-size:12.5px;font-weight:600"><span style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1;color:#857C6F;font-variation-settings:'FILL' 1">settings</span>Cài đặt</div>
+        <div style="margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px;border-top:1px solid rgba(255,255,255,.08)"><div style="width:30px;height:30px;border-radius:50%;background:#D9CDBB"></div><div><div style="font-size:11.5px;font-weight:700">admin@foodmap</div><div style="font-size:9.5px;color:#857C6F">Super admin</div></div></div>
+      </div>
+      <!-- main -->
+      <div style="flex:1;padding:20px 22px;display:flex;flex-direction:column;gap:14px;overflow:hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="font-size:13px;color:#756C60">‹ Quán ăn</span>
+            <div style="width:1px;height:20px;background:#EAE3D9"></div>
+            <div><div style="display:flex;align-items:center;gap:8px"><span style="font-size:20px;font-weight:800;letter-spacing:-.3px">Bún chả Cô Ba</span><span style="background:#E6F4EE;color:#0E8A5F;font-size:10.5px;font-weight:800;white-space:nowrap;border-radius:999px;padding:4px 10px">● Đang hoạt động</span><span style="background:#FEF5E7;color:#B45309;font-size:10.5px;font-weight:800;white-space:nowrap;border-radius:999px;padding:4px 10px">1 báo cáo mở</span></div><div style="font-size:11px;color:#756C60;margin-top:2px;font-family:ui-monospace,Menlo,monospace">ID #4218 · ghim bởi minhfoodie · 12/04/2026</div></div>
+          </div>
+          <div style="display:flex;gap:8px"><span style="height:36px;display:flex;align-items:center;padding:0 13px;border-radius:10px;background:#fff;border:1px solid #EAE3D9;font-size:12px;font-weight:700;white-space:nowrap">Xem trên app ↗</span><span style="height:36px;display:flex;align-items:center;padding:0 16px;border-radius:10px;background:#FF5A1F;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(255,90,31,.3)">Lưu thay đổi</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:14px;flex:1;min-height:0">
+          <!-- left: form -->
+          <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+            <div style="background:#fff;border:1px solid #EAE3D9;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+              <span style="font-size:13.5px;font-weight:800">Thông tin cơ bản</span>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div><div style="font-size:11px;font-weight:700;margin-bottom:4px;color:#756C60">Tên quán</div><div style="height:40px;border-radius:10px;background:#FAF7F2;border:1px solid #EAE3D9;display:flex;align-items:center;padding:0 12px;font-size:12.5px;font-weight:700">Bún chả Cô Ba</div></div>
+                <div><div style="font-size:11px;font-weight:700;margin-bottom:4px;color:#756C60">Tầm giá / người</div><div style="height:40px;border-radius:10px;background:#FAF7F2;border:1px solid #EAE3D9;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:12.5px;font-weight:700">20.000 – 35.000đ <span style="color:#A39B8F;font-size:10px">▾</span></div></div>
+              </div>
+              <div><div style="font-size:11px;font-weight:700;margin-bottom:5px;color:#756C60">Loại quán</div><div style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:11.5px;font-weight:700;background:#1F1B16;color:#fff;border-radius:999px;padding:7px 12px;display:flex;align-items:center;gap:5px"><span style="font-family:'Material Symbols Rounded';font-size:13px;line-height:1;font-variation-settings:'FILL' 1">ramen_dining</span>Món nước</span><span style="font-size:11.5px;font-weight:600;white-space:nowrap;background:#FAF7F2;border:1px solid #EAE3D9;border-radius:999px;padding:7px 12px">Cà phê</span><span style="font-size:11.5px;font-weight:600;white-space:nowrap;background:#FAF7F2;border:1px solid #EAE3D9;border-radius:999px;padding:7px 12px">Quán nhậu</span><span style="font-size:11.5px;font-weight:600;white-space:nowrap;background:#FAF7F2;border:1px solid #EAE3D9;border-radius:999px;padding:7px 12px">Ăn vặt</span><span style="font-size:11.5px;font-weight:600;white-space:nowrap;background:#FAF7F2;border:1px solid #EAE3D9;border-radius:999px;padding:7px 12px">Cơm · bánh</span></div></div>
+              <div><div style="font-size:11px;font-weight:700;margin-bottom:5px;color:#756C60">Tags</div><div style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:11px;font-weight:700;white-space:nowrap;background:#FFEFE7;color:#E04A12;border-radius:999px;padding:6px 11px">Vỉa hè ✕</span><span style="font-size:11px;font-weight:700;white-space:nowrap;background:#FFEFE7;color:#E04A12;border-radius:999px;padding:6px 11px">Có chỗ để xe ✕</span><span style="font-size:11px;font-weight:700;white-space:nowrap;background:#FFEFE7;color:#E04A12;border-radius:999px;padding:6px 11px">Bán trưa ✕</span><span style="font-size:11px;font-weight:700;color:#756C60;background:#FAF7F2;border:1px dashed #C9C1B4;border-radius:999px;padding:6px 11px;white-space:nowrap">+ thêm tag</span></div></div>
+            </div>
+            <div style="background:#fff;border:1px solid #EAE3D9;border-radius:14px;padding:16px;display:flex;gap:14px">
+              <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+                <span style="font-size:13.5px;font-weight:800">Vị trí</span>
+                <div><div style="font-size:11px;font-weight:700;margin-bottom:4px;color:#756C60">Địa chỉ</div><div style="height:40px;border-radius:10px;background:#FAF7F2;border:1px solid #EAE3D9;display:flex;align-items:center;padding:0 12px;font-size:12px">Ngõ 74 Hàng Bún, Ba Đình, Hà Nội</div></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                  <div><div style="font-size:11px;font-weight:700;margin-bottom:4px;color:#756C60">Vĩ độ</div><div style="height:36px;border-radius:10px;background:#FAF7F2;border:1px solid #EAE3D9;display:flex;align-items:center;padding:0 12px;font-size:11.5px;font-family:ui-monospace,Menlo,monospace">21.04422</div></div>
+                  <div><div style="font-size:11px;font-weight:700;margin-bottom:4px;color:#756C60">Kinh độ</div><div style="height:36px;border-radius:10px;background:#FAF7F2;border:1px solid #EAE3D9;display:flex;align-items:center;padding:0 12px;font-size:11.5px;font-family:ui-monospace,Menlo,monospace">105.84287</div></div>
+                </div>
+                <span style="font-size:11.5px;font-weight:700;color:#E04A12">Kéo pin trên bản đồ để sửa toạ độ →</span>
+              </div>
+              <div style="width:190px;height:150px;border-radius:12px;background:#E9EFE7;position:relative;overflow:hidden;flex:none;border:1px solid #EAE3D9"><div style="position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(31,27,22,.05) 0 1px,transparent 1px 30px),repeating-linear-gradient(90deg,rgba(31,27,22,.05) 0 1px,transparent 1px 30px)"></div><div style="position:absolute;left:-10%;top:45%;width:130%;height:8px;background:#fff;transform:rotate(-8deg)"></div><div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-100%)"><div style="width:30px;height:30px;background:#FF5A1F;border:2.5px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 10px rgba(255,90,31,.45)"></div></div></div>
+            </div>
+            <div style="background:#fff;border:1px solid #EAE3D9;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13.5px;font-weight:800">Giờ mở cửa</span><span style="font-size:11px;font-weight:700;color:#E04A12">Áp dụng cho tất cả các ngày</span></div>
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px;font-size:12px;font-variant-numeric:tabular-nums">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;width:52px">T2 – T6</span><span style="white-space:nowrap;background:#FAF7F2;border:1px solid #EAE3D9;border-radius:8px;padding:6px 10px;font-weight:600">06:30 – 14:00</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;width:52px">T7</span><span style="white-space:nowrap;background:#FAF7F2;border:1px solid #EAE3D9;border-radius:8px;padding:6px 10px;font-weight:600">06:30 – 13:00</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;width:52px">CN</span><span style="background:#FDEEF1;border:1px solid rgba(225,29,72,.25);color:#BE123C;border-radius:8px;padding:6px 10px;font-weight:700">Nghỉ</span></div>
+                <div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center"><span style="font-size:10.5px;color:#B45309;font-weight:700;white-space:nowrap">⚠ 2 user báo "sai giờ mở cửa"</span><span style="font-size:11px;font-weight:700;background:#FEF5E7;color:#B45309;border-radius:999px;padding:5px 10px">Xem báo cáo</span></div>
+              </div>
+            </div>
+            <div style="background:#fff;border:1px solid #EAE3D9;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13.5px;font-weight:800">Ảnh cộng đồng (12)</span><span style="font-size:11px;font-weight:700;color:#E04A12">Quản lý tất cả →</span></div>
+              <div style="display:flex;gap:8px">
+                <div style="width:86px;height:66px;border-radius:10px;background:repeating-linear-gradient(45deg,#F0E7DA 0 8px,#E6DCCC 8px 16px);position:relative"><span style="position:absolute;top:4px;left:4px;font-size:8.5px;font-weight:800;background:#FF5A1F;color:#fff;border-radius:999px;padding:2px 6px">BÌA</span></div>
+                <div style="width:86px;height:66px;border-radius:10px;background:repeating-linear-gradient(45deg,#EDE3D3 0 8px,#E2D6C3 8px 16px)"></div>
+                <div style="width:86px;height:66px;border-radius:10px;background:repeating-linear-gradient(45deg,#F0E7DA 0 8px,#E1D4C0 8px 16px);position:relative;border:1.5px solid #E11D48"><span style="position:absolute;bottom:4px;left:4px;right:4px;text-align:center;font-size:8.5px;font-weight:800;background:#E11D48;color:#fff;border-radius:6px;padding:2px 0">2 BÁO CÁO</span></div>
+                <div style="width:86px;height:66px;border-radius:10px;background:repeating-linear-gradient(45deg,#EDE3D3 0 8px,#DFD2BD 8px 16px);display:flex;align-items:center;justify-content:center"><span style="font-size:11px;font-weight:800;color:#756C60">+9</span></div>
+              </div>
+            </div>
+          </div>
+          <!-- right: trust + activity + danger -->
+          <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+            <div style="background:#fff;border:1px solid #EAE3D9;border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center">
+              <div style="position:relative;width:92px;height:92px;border-radius:50%;background:conic-gradient(#16A34A 0 334deg,#E11D48 334deg 360deg);flex:none"><div style="position:absolute;inset:13px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:17px;font-weight:800;color:#16A34A">93%</span><span style="font-size:9px;font-weight:700;color:#756C60">khen</span></div></div>
+              <div style="flex:1;font-size:11.5px;line-height:1.7;color:#756C60;font-variant-numeric:tabular-nums"><b style="color:#1F1B16;font-size:12.5px">Độ tin cậy</b><br><span style="color:#16A34A;font-weight:700">▲ 203</span> · <span style="color:#E11D48;font-weight:700">▼ 15</span> · 218 lượt<br>82% vote có check-in GPS<br><span style="color:#E04A12;font-weight:700">Xem lịch sử vote →</span></div>
+            </div>
+            <div style="background:#fff;border:1px solid #EAE3D9;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:11px;flex:1">
+              <span style="font-size:13.5px;font-weight:800">Hoạt động gần đây</span>
+              <div style="display:flex;flex-direction:column;gap:0">
+                <div style="display:flex;gap:10px"><div style="display:flex;flex-direction:column;align-items:center"><span style="width:9px;height:9px;border-radius:50%;background:#16A34A;margin-top:4px"></span><span style="width:1.5px;flex:1;background:#F0EBE3"></span></div><div style="padding-bottom:12px"><div style="font-size:11.5px;line-height:1.45"><b>hangry.hn</b> upvote (check-in 40m)</div><div style="font-size:9.5px;color:#A39B8F">12:02 hôm nay</div></div></div>
+                <div style="display:flex;gap:10px"><div style="display:flex;flex-direction:column;align-items:center"><span style="width:9px;height:9px;border-radius:50%;background:#FF5A1F;margin-top:4px"></span><span style="width:1.5px;flex:1;background:#F0EBE3"></span></div><div style="padding-bottom:12px"><div style="font-size:11.5px;line-height:1.45"><b>an.tran</b> thêm 2 ảnh mới</div><div style="font-size:9.5px;color:#A39B8F">09:41 hôm nay</div></div></div>
+                <div style="display:flex;gap:10px"><div style="display:flex;flex-direction:column;align-items:center"><span style="width:9px;height:9px;border-radius:50%;background:#F5A623;margin-top:4px"></span><span style="width:1.5px;flex:1;background:#F0EBE3"></span></div><div style="padding-bottom:12px"><div style="font-size:11.5px;line-height:1.45">Báo cáo "sai giờ mở cửa" <span style="background:#FEF5E7;color:#B45309;font-size:9px;font-weight:800;border-radius:999px;padding:2px 6px">MỞ</span></div><div style="font-size:9.5px;color:#A39B8F">Hôm qua · user_2231</div></div></div>
+                <div style="display:flex;gap:10px"><div style="display:flex;flex-direction:column;align-items:center"><span style="width:9px;height:9px;border-radius:50%;background:#D9D2C7;margin-top:4px"></span></div><div><div style="font-size:11.5px;line-height:1.45">Admin <b>lan.k</b> sửa tầm giá 15–30k → 20–35k</div><div style="font-size:9.5px;color:#A39B8F">20/07 · audit log</div></div></div>
+              </div>
+            </div>
+            <div style="background:#FDF7F5;border:1.5px solid rgba(225,29,72,.3);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px">
+              <span style="font-size:13px;font-weight:800;color:#BE123C">Vùng nguy hiểm</span>
+              <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11.5px;line-height:1.4"><b>Khoá vote</b><div style="font-size:10px;color:#756C60">Khi nghi seeding — vote hiện tại giữ nguyên</div></div><span style="height:32px;display:flex;align-items:center;padding:0 12px;border-radius:9px;border:1.5px solid #E11D48;color:#E11D48;font-size:11px;font-weight:800">Khoá</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11.5px;line-height:1.4"><b>Ẩn khỏi bản đồ</b><div style="font-size:10px;color:#756C60">Chờ xác minh, khôi phục được</div></div><span style="height:32px;display:flex;align-items:center;padding:0 12px;border-radius:9px;border:1.5px solid #E11D48;color:#E11D48;font-size:11px;font-weight:800">Ẩn</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11.5px;line-height:1.4"><b>Xoá quán</b><div style="font-size:10px;color:#756C60">Cần gõ tên quán xác nhận · ghi audit log</div></div><span style="height:32px;display:flex;align-items:center;padding:0 12px;border-radius:9px;background:#E11D48;color:#fff;font-size:11px;font-weight:800">Xoá</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="width:1280px;background:#fff;border:1px solid rgba(31,27,22,.08);border-radius:14px;padding:16px 18px;font-size:12px;color:#756C60;line-height:1.65;box-shadow:0 1px 3px rgba(31,27,22,.06)"><b style="color:#1F1B16">Form sửa quán (admin)</b> — mọi field sửa được tại chỗ, nút <b>Lưu thay đổi</b> cố định góc phải; mọi thay đổi ghi vào <b>audit log</b> (hiện trong timeline). Cột phải là ngữ cảnh để quyết định: độ tin cậy, hoạt động, báo cáo mở. Hành động phá huỷ dồn vào "Vùng nguy hiểm" viền đỏ, riêng Xoá phải gõ tên quán xác nhận. Vue: form dùng <span style="font-family:ui-monospace,Menlo,monospace">vee-validate + zod</span>, map thumbnail tái dùng MapShell chế độ mini.</div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

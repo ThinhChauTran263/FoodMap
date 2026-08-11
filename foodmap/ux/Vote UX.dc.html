@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block" rel="stylesheet">
+<style>
+body{margin:0;background:#EFEAE2;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1F1B16;-webkit-font-smoothing:antialiased}
+a{color:#E04A12;text-decoration:none}a:hover{color:#B93C0E;text-decoration:underline}
+</style>
+</helmet>
+<div style="padding:44px 48px 80px;display:flex;flex-direction:column;gap:24px;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1F1B16">
+<div style="display:flex;align-items:center;gap:12px"><a href="../../FoodMap%20Design%20Kit.dc.html" style="font-size:12px;font-weight:700;color:#E04A12;text-decoration:none">← FoodMap Design Kit (toàn bộ)</a><span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#A39B8F">foodmap / ux</span></div>
+<!-- ============ 03 UX VOTE ============ -->
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div style="font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;letter-spacing:.12em;color:#756C60">03 · UX UPVOTE / DOWNVOTE — TỐI ĐA HOÁ TƯƠNG TÁC</div>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+      <div style="width:640px;background:#fff;border:1px solid rgba(31,27,22,.08);border-radius:16px;box-shadow:0 1px 3px rgba(31,27,22,.06);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px">
+        <div><div style="font-size:13.5px;font-weight:800;margin-bottom:4px">1 · Một chạm, không rào cản</div><div style="font-size:12px;color:#756C60;line-height:1.6">Vote ngay trên peek card lẫn sheet, không cần mở chi tiết. Chưa đăng nhập vẫn <b>cho chạm trước</b> — ghi optimistic, hiện login sheet sau, giữ nguyên vote khi đăng nhập xong. Bắt login trước chạm sẽ giết 80% tương tác.</div></div>
+        <div><div style="font-size:13.5px;font-weight:800;margin-bottom:4px">2 · Phản hồi "đã tay" trong 100ms</div><div style="font-size:12px;color:#756C60;line-height:1.6">Optimistic UI: đổi màu + scale nảy 1.15 + haptic nhẹ + số đếm tick lên ngay, rollback nếu API lỗi. Cảm giác sướng tay là lý do người ta vote lần thứ hai.</div></div>
+        <div><div style="font-size:13.5px;font-weight:800;margin-bottom:4px">3 · Hiện "% khen", giấu điểm trừ</div><div style="font-size:12px;color:#756C60;line-height:1.6">Hiển thị <b>93% khen · 218 lượt</b> thay vì "+203 / −15". Phần trăm + cỡ mẫu dễ tin hơn điểm số, và không bêu xấu quán mới chỉ có vài vote (dưới 10 lượt hiện "Mới — cần thêm vote của bạn").</div></div>
+        <div><div style="font-size:13.5px;font-weight:800;margin-bottom:4px">4 · Downvote phải kèm lý do 1 chạm</div><div style="font-size:12px;color:#756C60;line-height:1.6">Chạm ▼ → bung 4 chip: <b>Hết bán · Đắt hơn niêm yết · Không ngon · Chất lượng tụt</b>. Biến tiêu cực thành dữ liệu có ích ("Hết bán" ×5 → tự gắn cờ xám quán), và người vote thấy mình đang giúp chứ không chê.</div></div>
+        <div><div style="font-size:13.5px;font-weight:800;margin-bottom:4px">5 · Vote có trọng số tin cậy</div><div style="font-size:12px;color:#756C60;line-height:1.6">Vote khi GPS ở gần quán (&lt; 200m, "đã check-in") nặng hơn vote từ xa. Chống seeding, và tạo lý do mở app ngay tại quán — đúng khoảnh khắc vàng.</div></div>
+        <div><div style="font-size:13.5px;font-weight:800;margin-bottom:4px">6 · Game hoá nhẹ + nhắc đúng lúc</div><div style="font-size:12px;color:#756C60;line-height:1.6">Điểm Thổ địa cho mỗi vote/ảnh/ghim, badge theo khu ("Thổ địa Ba Đình"). Notification 1 giờ sau khi user ở gần quán đã lưu: "Ghé Cô Ba rồi à? Ngon không?" — 1 chạm vote ngay trên notification.</div></div>
+      </div>
+      <!-- vote anatomy -->
+      <div style="width:400px;background:#fff;border:1px solid rgba(31,27,22,.08);border-radius:16px;box-shadow:0 1px 3px rgba(31,27,22,.06);padding:22px;display:flex;flex-direction:column;gap:14px">
+        <div style="font-size:16px;font-weight:700">Trạng thái nút vote</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:12px"><div style="flex:1;display:flex;gap:8px"><div style="flex:1;height:46px;border-radius:12px;background:#fff;border:1.5px solid #EAE3D9;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;color:#756C60">▲ Ngon <span style="font-variant-numeric:tabular-nums">203</span></div><div style="width:62px;height:46px;border-radius:12px;background:#fff;border:1.5px solid #EAE3D9;display:flex;align-items:center;justify-content:center;font-size:12px;color:#A39B8F">▼ 15</div></div><div style="width:88px;font-size:11px;color:#A39B8F;line-height:1.4">Mặc định — trung tính</div></div>
+          <div style="display:flex;align-items:center;gap:12px"><div style="flex:1;display:flex;gap:8px"><div style="flex:1;height:46px;border-radius:12px;background:#16A34A;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:800;color:#fff;box-shadow:0 4px 12px rgba(22,163,74,.35)">▲ Đã khen <span style="font-variant-numeric:tabular-nums">204</span></div><div style="width:62px;height:46px;border-radius:12px;background:#fff;border:1.5px solid #EAE3D9;display:flex;align-items:center;justify-content:center;font-size:12px;color:#A39B8F">▼ 15</div></div><div style="width:88px;font-size:11px;color:#A39B8F;line-height:1.4">Đã upvote — fill xanh, nảy scale, haptic</div></div>
+          <div style="display:flex;align-items:center;gap:12px"><div style="flex:1;display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:8px"><div style="flex:1;height:46px;border-radius:12px;background:#fff;border:1.5px solid #EAE3D9;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;color:#756C60">▲ Ngon 203</div><div style="width:62px;height:46px;border-radius:12px;background:#FDEEF1;border:1.5px solid #E11D48;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#E11D48">▼ 16</div></div><div style="display:flex;gap:5px;flex-wrap:wrap"><span style="font-size:10.5px;font-weight:700;background:#FDEEF1;color:#BE123C;border-radius:999px;padding:5px 9px">Hết bán</span><span style="font-size:10.5px;font-weight:700;background:#fff;border:1px solid #EAE3D9;color:#756C60;border-radius:999px;padding:5px 9px">Đắt hơn</span><span style="font-size:10.5px;font-weight:700;background:#fff;border:1px solid #EAE3D9;color:#756C60;border-radius:999px;padding:5px 9px">Không ngon</span></div></div><div style="width:88px;font-size:11px;color:#A39B8F;line-height:1.4">Downvote → bung chip lý do (chọn 1, bỏ qua được)</div></div>
+        </div>
+        <div style="font-size:11.5px;color:#756C60;line-height:1.6;background:#FAF7F2;border-radius:10px;padding:10px 12px">Quy tắc: 1 vote/người/quán, đổi chiều được bất cứ lúc nào; chạm lại để bỏ vote. Nút ≥ 44px, hai nút cách nhau ≥ 8px để không chạm nhầm.</div>
+      </div>
+      <!-- Vue components -->
+      <div style="width:400px;background:#fff;border:1px solid rgba(31,27,22,.08);border-radius:16px;box-shadow:0 1px 3px rgba(31,27,22,.06);padding:22px;display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:16px;font-weight:700">04 · Cây component (Vue 3)</div>
+        <div style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.85;color:#3F3A33;background:#FAF7F2;border-radius:10px;padding:14px">
+App.vue<br>
+├─ MapShell.vue <span style="color:#A39B8F">· mapbox-gl / leaflet</span><br>
+│&nbsp;&nbsp;├─ PinMarker.vue <span style="color:#A39B8F">· :category :state</span><br>
+│&nbsp;&nbsp;└─ ClusterMarker.vue<br>
+├─ SearchBar.vue <span style="color:#A39B8F">+ AiButton</span><br>
+├─ FilterChips.vue<br>
+├─ PlacePeekCard.vue<br>
+├─ PlaceSheet.vue <span style="color:#A39B8F">· vaul-vue, 3 snap</span><br>
+│&nbsp;&nbsp;├─ PhotoCarousel.vue<br>
+│&nbsp;&nbsp;├─ VoteButtons.vue <span style="color:#A39B8F">· optimistic</span><br>
+│&nbsp;&nbsp;└─ TagList.vue<br>
+├─ AddPlaceFlow.vue <span style="color:#A39B8F">· 3 bước</span><br>
+├─ AiChat.vue → PlaceMiniCard.vue<br>
+└─ BottomNav.vue <span style="color:#A39B8F">+ FAB</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:11px;font-family:ui-monospace,Menlo,monospace;line-height:1.6;color:#756C60">
+          <div><span style="color:#1F1B16;font-weight:700">Chip:</span> h-9 px-3.5 rounded-full bg-white shadow text-[13px] font-semibold active:scale-95</div>
+          <div><span style="color:#1F1B16;font-weight:700">FAB:</span> size-14 rounded-full bg-brand-500 text-white shadow-lg shadow-brand-500/40 -translate-y-7</div>
+          <div><span style="color:#1F1B16;font-weight:700">Sheet:</span> fixed inset-x-0 bottom-0 rounded-t-3xl bg-white shadow-2xl pb-[env(safe-area-inset-bottom)]</div>
+          <div><span style="color:#1F1B16;font-weight:700">Upvote on:</span> bg-up text-white shadow-lg shadow-up/30 scale-100 transition active:scale-95</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

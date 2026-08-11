@@ -1,0 +1,40 @@
+# Environment / secrets
+.env
+*.env
+.env.*
+!*.env.example
+!env.local.example
+
+# Node
+node_modules/
+dist/
+build/
+.next/
+out/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Go
+/dev/backend/bin/
+*.exe
+*.test
+*.out
+
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.thumbnail/
+.vscode/
+.idea/
+
+# Uploads (user content)
+uploads/

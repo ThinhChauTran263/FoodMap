@@ -1,0 +1,80 @@
+# ============================================================================
+# FoodMap — hạ tầng dev local
+# Chạy:            docker compose up -d
+# Init lại từ đầu: docker compose down -v && docker compose up -d --build
+# Kết nối từ Go:   postgres://foodmap:foodmap_dev@localhost:5433/foodmap?sslmode=disable
+# ============================================================================
+services:
+  db:
+    build: ./db                # image = PostGIS chính thức + cài thêm pgvector
+    container_name: foodmap_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: foodmap
+      POSTGRES_PASSWORD: foodmap_dev   # nhớ đổi khi deploy!
+      POSTGRES_DB: foodmap
+    ports:
+      - "5433:5432"
+    volumes:
+      - foodmap_pgdata:/var/lib/postgresql/data
+      # Mọi file *.sql trong db/init/ tự chạy theo thứ tự tên file,
+      # CHỈ ở lần khởi tạo volume đầu tiên.
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foodmap -d foodmap"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ==========================================================================
+  # PROFILE "full": chạy TOÀN BỘ stack chỉ bằng Docker — không cần cài Go/Node.
+  #   docker compose --profile full up --build     (hoặc double-click chay.bat)
+  # Mặc định `docker compose up` chỉ chạy db (cho ai muốn go run / npm dev tay).
+  # ==========================================================================
+  api:
+    build: ./backend
+    container_name: foodmap_api
+    restart: unless-stopped
+    profiles: ["full"]
+    environment:
+      DATABASE_URL: postgres://foodmap:foodmap_dev@db:5432/foodmap?sslmode=disable
+      PORT: 8080
+      JWT_SECRET: ${JWT_SECRET:-doi-chuoi-nay-khi-deploy}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_CHAT_MODEL: ${GEMINI_CHAT_MODEL:-gemini-2.0-flash}
+      GEMINI_EMBED_MODEL: ${GEMINI_EMBED_MODEL:-text-embedding-004}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      - "8484:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./web
+    container_name: foodmap_web
+    restart: unless-stopped
+    profiles: ["full"]
+    environment:
+      # rewrite /api/* chạy TRONG container web → gọi api theo tên service
+      API_PROXY_TARGET: http://api:8080
+      API_INTERNAL_BASE: http://api:8080/api/v1
+      # Bản đồ mặc định = MapLibre + OpenFreeMap → KHÔNG cần token, để trống hết
+      # vẫn ra bản đồ thật (xem docs/07-adr-map-provider.md).
+      # Chỉ cần khi đã đổi web/src/lib/mapgl.ts sang Mapbox — điền vào file .env
+      # cạnh docker-compose.yml, compose tự đọc:  NEXT_PUBLIC_MAPBOX_TOKEN=pk.xxx
+      NEXT_PUBLIC_MAPBOX_TOKEN: ${NEXT_PUBLIC_MAPBOX_TOKEN:-}
+      # Đổi style bản đồ không cần sửa code (liberty/bright/dark/positron…)
+      NEXT_PUBLIC_MAP_STYLE: ${NEXT_PUBLIC_MAP_STYLE:-}
+      NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-}
+    ports:
+      - "3333:3000"
+    depends_on:
+      - api
+
+volumes:
+  foodmap_pgdata:
